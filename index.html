@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Layout & Alignment — Cheat Sheet Interactivo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700;900&display=swap');
+
+    :root {
+      --bg: #0d0f18;
+      --surface: #13151f;
+      --surface2: #1c1f2e;
+      --surface3: #252840;
+      --border: #2a2d45;
+      --accent: #6c63ff;
+      --flex: #f59e0b;
+      --grid: #10b981;
+      --box: #f43f5e;
+      --text-color: #3b82f6;
+      --align: #a78bfa;
+      --pos: #06b6d4;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 0 1rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      height: 52px;
+      flex-shrink: 0;
+      overflow-x: auto;
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 0.9rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-right: 1.5rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      height: 52px;
+      padding: 0 1rem;
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .nav-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+      background: rgba(108, 99, 255, 0.04);
+    }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 1rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .section-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding: 0.5rem 0.5rem 0.25rem;
+    }
+
+    .prop-btn {
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .prop-btn * {
+      pointer-events: none;
+    }
+
+    .nav-btn * {
+      pointer-events: none;
+    }
+
+    .prop-btn:hover {
+      background: var(--surface2);
+      color: var(--text);
+      transform: translateX(4px);
+    }
+
+    .prop-btn.active {
+      background: var(--surface2);
+      border-color: var(--border);
+      color: var(--text);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+
+    .prop-btn .pname {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .prop-btn .pdesc {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .prop-btn.active .pdesc {
+      color: var(--muted);
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .section-panel {
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .section-panel.active {
+      display: flex;
+    }
+
+    .prop-panel {
+      display: none;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .prop-panel.active {
+      display: flex;
+    }
+
+    .prop-header {
+      padding: 1rem 1.5rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .prop-title {
+      font-family: var(--mono);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .prop-subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .prop-subtitle strong {
+      color: var(--text);
+    }
+
+    .value-bar {
+      padding: 0.75rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+
+    .val-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .val-btn:hover {
+      color: var(--text);
+      border-color: var(--muted);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .val-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+      box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+    }
+
+    .demo-code {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .demo-area {
+      overflow: auto;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .code-strip {
+      background: #0a0c14;
+      border-top: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: #94a3b8;
+      flex-shrink: 0;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .cs-prop {
+      color: #93c5fd;
+    }
+
+    .cs-val {
+      color: #86efac;
+    }
+
+    .cs-sel {
+      color: #f9a8d4;
+    }
+
+    .demo-container {
+      background: var(--surface2);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin: 0 auto;
+      max-width: 560px;
+      min-height: 160px;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .demo-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .box {
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      min-height: 44px;
+    }
+
+    .b1 {
+      background: #1e3a5f;
+      border: 2px solid #3b82f6;
+      color: #93c5fd;
+    }
+
+    .b2 {
+      background: #1a3a2a;
+      border: 2px solid #10b981;
+      color: #6ee7b7;
+    }
+
+    .b3 {
+      background: #3b1f3a;
+      border: 2px solid #a855f7;
+      color: #d8b4fe;
+    }
+
+    .b4 {
+      background: #3a2a1a;
+      border: 2px solid #f59e0b;
+      color: #fcd34d;
+    }
+
+    .hint-box {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.6;
+      padding: 0.7rem 1rem;
+      margin-top: 1rem;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hint-box strong {
+      color: #fbbf24;
+    }
+
+    .bm-outer {
+      background: #1a1a2e;
+      border: 2px dashed #a855f7;
+      border-radius: 8px;
+      display: inline-block;
+      padding: 0;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .bm-margin {
+      background: rgba(245, 158, 11, 0.08);
+      border: 2px dashed #f59e0b;
+      border-radius: 12px;
+      padding: 20px;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+
+    .bm-padding {
+      background: rgba(16, 185, 129, 0.08);
+      border: 2px dashed #10b981;
+      border-radius: 8px;
+      padding: 20px;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+
+    .bm-content {
+      background: #1e3a5f;
+      border: 2px solid #3b82f6;
+      border-radius: 6px;
+      padding: 1rem 1.5rem;
+      color: #93c5fd;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .bm-legend {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+
+    .bm-leg-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .bm-leg-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+
+    .display-demo {
+      line-height: 2;
+    }
+
+    .d-block {
+      display: block;
+      background: #1e3a5f;
+      border: 2px solid #3b82f6;
+      color: #93c5fd;
+      border-radius: 5px;
+      padding: 0.3rem 0.8rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      margin: 4px 0;
+      transition: all 0.3s;
+    }
+
+    .d-inline {
+      background: #1a3a2a;
+      border: 2px solid #10b981;
+      color: #6ee7b7;
+      border-radius: 5px;
+      padding: 0.3rem 0.8rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      margin: 2px;
+      transition: all 0.3s;
+    }
+
+    .d-inlineblock {
+      background: #3b1f3a;
+      border: 2px solid #a855f7;
+      color: #d8b4fe;
+      border-radius: 5px;
+      padding: 0.3rem 0.8rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      margin: 2px;
+      width: 100px;
+      height: 60px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .ta-demo p {
+      font-size: 0.85rem;
+      color: var(--text);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+      line-height: 1.5;
+    }
+
+    .grid-visual {
+      display: grid;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+
+    @media (max-width: 768px) {
+
+      html,
+      body {
+        height: auto !important;
+        overflow-y: auto !important;
+      }
+
+      .topnav {
+        position: sticky;
+        top: 0;
+        z-index: 101;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        overflow: visible !important;
+      }
+
+      .sidebar {
+        grid-row: 1;
+        grid-column: 1;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 0 0.5rem;
+        gap: 0.4rem;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x;
+        position: sticky;
+        top: 52px;
+        z-index: 100;
+        background: var(--surface);
+      }
+
+      .sidebar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .section-label {
+        display: none !important;
+      }
+
+      .prop-btn {
+        width: auto;
+        height: 32px;
+        padding: 0 0.8rem;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        border-radius: 6px;
+        touch-action: manipulation;
+      }
+
+      .prop-btn .pdesc {
+        display: none !important;
+      }
+
+      .prop-btn .pname {
+        font-size: 0.75rem;
+      }
+
+      .content {
+        grid-row: 2;
+        grid-column: 1;
+        overflow: visible !important;
+      }
+
+      .section-panel {
+        height: auto !important;
+        overflow: visible !important;
+      }
+
+      .prop-panel {
+        height: auto !important;
+        overflow: visible !important;
+      }
+
+      .prop-header {
+        padding: 0.75rem 1rem;
+      }
+
+      .prop-title {
+        font-size: 1rem;
+      }
+
+      .prop-subtitle {
+        font-size: 0.75rem;
+      }
+
+      .value-bar {
+        padding: 0.5rem 1rem;
+        gap: 0.3rem;
+      }
+
+      .val-btn {
+        font-size: 0.68rem;
+        padding: 0.25rem 0.5rem;
+      }
+
+      .demo-area {
+        padding: 1rem;
+      }
+
+      .code-strip {
+        padding: 0.5rem 1rem;
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <nav class="topnav">
+    <div class="logo">CSS <span>Playground</span></div>
+    <button class="nav-btn active" onclick="showSection('flexbox')" id="nav-flexbox">
+      <span class="nav-dot" style="background:var(--flex)"></span> Flexbox
+    </button>
+    <button class="nav-btn" onclick="showSection('grid')" id="nav-grid">
+      <span class="nav-dot" style="background:var(--grid)"></span> Grid
+    </button>
+    <button class="nav-btn" onclick="showSection('boxmodel')" id="nav-boxmodel">
+      <span class="nav-dot" style="background:var(--box)"></span> Box Model
+    </button>
+    <button class="nav-btn" onclick="showSection('display')" id="nav-display">
+      <span class="nav-dot" style="background:var(--text-color)"></span> Display
+    </button>
+    <button class="nav-btn" onclick="showSection('textalign')" id="nav-textalign">
+      <span class="nav-dot" style="background:var(--align)"></span> Text & Align
+    </button>
+    <button class="nav-btn" onclick="showSection('position')" id="nav-position">
+      <span class="nav-dot" style="background:var(--pos)"></span> Position
+    </button>
+  </nav>
+
+  <div class="workspace">
+
+    <div class="sidebar" id="sidebar">
+
+      <div class="section-label" data-section="flexbox">Propiedades del contenedor</div>
+      <button class="prop-btn active" data-section="flexbox" onclick="showProp('flex-direction', this)">
+        <div>
+          <div class="pname">flex-direction</div>
+          <div class="pdesc">Dirección de los elementos</div>
+        </div>
+      </button>
+      <button class="prop-btn" data-section="flexbox" onclick="showProp('justify-content', this)">
+        <div>
+          <div class="pname">justify-content</div>
+          <div class="pdesc">Alineación en el eje principal</div>
+        </div>
+      </button>
+      <button class="prop-btn" data-section="flexbox" onclick="showProp('align-items', this)">
+        <div>
+          <div class="pname">align-items</div>
+          <div class="pdesc">Alineación en el eje cruzado</div>
+        </div>
+      </button>
+      <button class="prop-btn" data-section="flexbox" onclick="showProp('flex-wrap', this)">
+        <div>
+          <div class="pname">flex-wrap</div>
+          <div class="pdesc">¿Se envuelven los elementos?</div>
+        </div>
+      </button>
+      <button class="prop-btn" data-section="flexbox" onclick="showProp('gap-flex', this)">
+        <div>
+          <div class="pname">gap</div>
+          <div class="pdesc">Espacio entre elementos</div>
+        </div>
+      </button>
+
+      <div class="section-label" data-section="grid" style="display:none">Propiedades del contenedor</div>
+      <button class="prop-btn" data-section="grid" style="display:none"
+        onclick="showProp('grid-template-columns', this)">
+        <div>
+          <div class="pname">grid-template-columns</div>
+          <div class="pdesc">Define las columnas</div>
+        </div>
+      </button>
+      <button class="prop-btn" data-section="grid" style="display:none" onclick="showProp('grid-template-rows', this)">
+        <div>
+          <div class="pname">grid-template-rows</div>
+          <div class="pdesc">Define las filas</div>
+        </div>
+      </button>
+      <button class="prop-btn" data-section="grid" style="display:none" onclick="showProp('gap-grid', this)">
+        <div>
+          <div class="pname">gap</div>
+          <div class="pdesc">Espacio entre celdas</div>
+        </div>
+      </button>
+      <button class="prop-btn" data-section="grid" style="display:none" onclick="showProp('justify-items', this)">
+        <div>
+          <div class="pname">justify-items</div>
+          <div class="pdesc">Alineación horizontal de celdas</div>
+        </div>
+      </button>
+      <button class="prop-btn" data-section="grid" style="display:none" onclick="showProp('align-items-grid', this)">
+        <div>
+          <div class="pname">align-items</div>
+          <div class="pdesc">Alineación vertical de celdas</div>
+        </div>
+      </button>
+
+      <div class="section-label" data-section="boxmodel" style="display:none">Modelo de Caja</div>
+      <button class="prop-btn" data-section="boxmodel" style="display:none"
+        onclick="showProp('box-model-visual', this)">
+        <div>
+          <div class="pname">box-model</div>
+          <div class="pdesc">Visualización interactiva 3 en 1</div>
+        </div>
+      </button>
+      <button class="prop-btn" data-section="boxmodel" style="display:none" onclick="showProp('margin', this)">
+        <div>
+          <div class="pname">margin</div>
+          <div class="pdesc">Espacio fuera del elemento</div>
+        </div>
+      </button>
+      <button class="prop-btn" data-section="boxmodel" style="display:none" onclick="showProp('padding', this)">
+        <div>
+          <div class="pname">padding</div>
+          <div class="pdesc">Espacio interior del elemento</div>
+        </div>
+      </button>
+      <button class="prop-btn" data-section="boxmodel" style="display:none" onclick="showProp('border', this)">
+        <div>
+          <div class="pname">border</div>
+          <div class="pdesc">Borde del elemento</div>
+        </div>
+      </button>
+      <button class="prop-btn" data-section="boxmodel" style="display:none" onclick="showProp('box-sizing', this)">
+        <div>
+          <div class="pname">box-sizing</div>
+          <div class="pdesc">Cómo se calcula el tamaño</div>
+        </div>
+      </button>
+
+      <div class="section-label" data-section="display" style="display:none">Tipo de caja</div>
+      <button class="prop-btn" data-section="display" style="display:none" onclick="showProp('display-types', this)">
+        <div>
+          <div class="pname">display</div>
+          <div class="pdesc">block / inline / inline-block</div>
+        </div>
+      </button>
+
+      <div class="section-label" data-section="textalign" style="display:none">Texto</div>
+      <button class="prop-btn" data-section="textalign" style="display:none" onclick="showProp('text-align', this)">
+        <div>
+          <div class="pname">text-align</div>
+          <div class="pdesc">Alineación horizontal del texto</div>
+        </div>
+      </button>
+      <button class="prop-btn" data-section="textalign" style="display:none" onclick="showProp('vertical-align', this)">
+        <div>
+          <div class="pname">vertical-align</div>
+          <div class="pdesc">Alineación vertical inline</div>
+        </div>
+      </button>
+      <button class="prop-btn" data-section="textalign" style="display:none" onclick="showProp('line-height', this)">
+        <div>
+          <div class="pname">line-height</div>
+          <div class="pdesc">Altura de línea</div>
+        </div>
+      </button>
+
+      <div class="section-label" data-section="position" style="display:none">Posicionamiento</div>
+      <button class="prop-btn" data-section="position" style="display:none" onclick="showProp('position-type', this)">
+        <div>
+          <div class="pname">position</div>
+          <div class="pdesc">Flujo y ubicación</div>
+        </div>
+      </button>
+      <button class="prop-btn" data-section="position" style="display:none" onclick="showProp('z-index', this)">
+        <div>
+          <div class="pname">z-index</div>
+          <div class="pdesc">Apilamiento Z</div>
+        </div>
+      </button>
+
+    </div>
+
+    <div class="content">
+
+      <div class="section-panel active" id="section-flexbox">
+
+        <div class="prop-panel active" id="prop-flex-direction">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--flex)">flex-direction</div>
+            <div class="prop-subtitle">Define la <strong>dirección</strong> en que se colocan los elementos. Por defecto
+              es <code>row</code> (horizontal, izquierda a derecha).</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setFD('row',this)">row</button>
+            <button class="val-btn" onclick="setFD('row-reverse',this)">row-reverse</button>
+            <button class="val-btn" onclick="setFD('column',this)">column</button>
+            <button class="val-btn" onclick="setFD('column-reverse',this)">column-reverse</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area">
+              <div class="demo-label">Contenedor flex</div>
+              <div class="demo-container" id="fd-container"
+                style="display:flex;flex-direction:row;gap:8px;align-items:flex-start;min-height:100px">
+                <div class="box b1" style="width:80px;min-height:60px">A</div>
+                <div class="box b2" style="width:80px;min-height:60px">B</div>
+                <div class="box b3" style="width:80px;min-height:60px">C</div>
+              </div>
+              <div class="hint-box">
+                <strong>row</strong> → horizontal (default) &nbsp;|&nbsp; <strong>column</strong> → vertical
+                &nbsp;|&nbsp; <strong>-reverse</strong> → invierte el orden
+              </div>
+            </div>
+            <div class="code-strip" id="fd-code"><span class="cs-sel">.contenedor</span> { <span
+                class="cs-prop">display</span>: <span class="cs-val">flex</span>; <span
+                class="cs-prop">flex-direction</span>: <span class="cs-val">row</span>; }</div>
+          </div>
+        </div>
+
+        <div class="prop-panel" id="prop-justify-content">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--flex)">justify-content</div>
+            <div class="prop-subtitle">Distribuye los elementos en el <strong>eje principal</strong> (horizontal si
+              flex-direction es row). Es la propiedad más usada para <strong>centrar horizontalmente</strong>.</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setJC('flex-start',this)">flex-start</button>
+            <button class="val-btn" onclick="setJC('center',this)">center</button>
+            <button class="val-btn" onclick="setJC('flex-end',this)">flex-end</button>
+            <button class="val-btn" onclick="setJC('space-between',this)">space-between</button>
+            <button class="val-btn" onclick="setJC('space-around',this)">space-around</button>
+            <button class="val-btn" onclick="setJC('space-evenly',this)">space-evenly</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area">
+              <div class="demo-label">Contenedor flex — eje horizontal →</div>
+              <div class="demo-container" id="jc-container"
+                style="display:flex;justify-content:flex-start;gap:8px;min-height:80px;align-items:center">
+                <div class="box b1" style="width:70px;height:50px">A</div>
+                <div class="box b2" style="width:70px;height:50px">B</div>
+                <div class="box b3" style="width:70px;height:50px">C</div>
+              </div>
+              <div class="hint-box">
+                💡 <strong>Para centrar horizontalmente:</strong> <code
+                  style="color:var(--accent)">justify-content: center</code><br>
+                <strong>space-between</strong>: espacio entre elementos &nbsp;|&nbsp; <strong>space-evenly</strong>:
+                espacio igual en todos lados
+              </div>
+            </div>
+            <div class="code-strip" id="jc-code"><span class="cs-sel">.contenedor</span> { <span
+                class="cs-prop">display</span>: <span class="cs-val">flex</span>; <span
+                class="cs-prop">justify-content</span>: <span class="cs-val">flex-start</span>; }</div>
+          </div>
+        </div>
+
+        <div class="prop-panel" id="prop-align-items">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--flex)">align-items</div>
+            <div class="prop-subtitle">Alinea los elementos en el <strong>eje cruzado</strong> (vertical si
+              flex-direction es row). Combinado con <code>justify-content: center</code> centras todo perfectamente.
+            </div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setAI('stretch',this)">stretch</button>
+            <button class="val-btn" onclick="setAI('flex-start',this)">flex-start</button>
+            <button class="val-btn" onclick="setAI('center',this)">center</button>
+            <button class="val-btn" onclick="setAI('flex-end',this)">flex-end</button>
+            <button class="val-btn" onclick="setAI('baseline',this)">baseline</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area">
+              <div class="demo-label">Contenedor flex — eje vertical ↕</div>
+              <div class="demo-container" id="ai-container"
+                style="display:flex;align-items:stretch;gap:8px;height:160px">
+                <div class="box b1" style="width:80px;font-size:0.6rem">A<br>chico</div>
+                <div class="box b2" style="width:80px;font-size:1.2rem">B</div>
+                <div class="box b3" style="width:80px;font-size:0.65rem">C<br>medio</div>
+              </div>
+              <div class="hint-box">
+                💡 <strong>Para centrar todo (el truco clásico):</strong><br>
+                <code style="color:var(--accent)">display: flex; justify-content: center; align-items: center;</code>
+              </div>
+            </div>
+            <div class="code-strip" id="ai-code"><span class="cs-sel">.contenedor</span> { <span
+                class="cs-prop">display</span>: <span class="cs-val">flex</span>; <span
+                class="cs-prop">align-items</span>: <span class="cs-val">stretch</span>; }</div>
+          </div>
+        </div>
+
+        <div class="prop-panel" id="prop-flex-wrap">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--flex)">flex-wrap</div>
+            <div class="prop-subtitle">Define si los elementos se <strong>envuelven</strong> a la siguiente línea cuando
+              no caben, o se comprimen en una sola fila.</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setFW('nowrap',this)">nowrap</button>
+            <button class="val-btn" onclick="setFW('wrap',this)">wrap</button>
+            <button class="val-btn" onclick="setFW('wrap-reverse',this)">wrap-reverse</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area">
+              <div class="demo-container" id="fw-container"
+                style="display:flex;flex-wrap:nowrap;gap:8px;max-width:400px">
+                <div class="box b1" style="min-width:100px;height:50px">A</div>
+                <div class="box b2" style="min-width:100px;height:50px">B</div>
+                <div class="box b3" style="min-width:100px;height:50px">C</div>
+                <div class="box b4" style="min-width:100px;height:50px">D</div>
+              </div>
+              <div class="hint-box">
+                <strong>nowrap</strong>: todos en una fila (se comprimen) &nbsp;|&nbsp; <strong>wrap</strong>: se pasan
+                a la siguiente línea si no caben
+              </div>
+            </div>
+            <div class="code-strip" id="fw-code"><span class="cs-sel">.contenedor</span> { <span
+                class="cs-prop">display</span>: <span class="cs-val">flex</span>; <span
+                class="cs-prop">flex-wrap</span>: <span class="cs-val">nowrap</span>; }</div>
+          </div>
+        </div>
+
+        <div class="prop-panel" id="prop-gap-flex">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--flex)">gap</div>
+            <div class="prop-subtitle">Espacio entre los elementos flex. Reemplaza el uso de <code>margin</code> entre
+              elementos. Puedes poner un valor o dos (<code>gap: fila columna</code>).</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setGF('0px',this)">0px</button>
+            <button class="val-btn" onclick="setGF('8px',this)">8px</button>
+            <button class="val-btn" onclick="setGF('16px',this)">16px</button>
+            <button class="val-btn" onclick="setGF('32px',this)">32px</button>
+            <button class="val-btn" onclick="setGF('48px',this)">48px</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area">
+              <div class="demo-container" id="gf-container" style="display:flex;gap:0px;flex-wrap:wrap">
+                <div class="box b1" style="width:100px;height:60px">A</div>
+                <div class="box b2" style="width:100px;height:60px">B</div>
+                <div class="box b3" style="width:100px;height:60px">C</div>
+              </div>
+            </div>
+            <div class="code-strip" id="gf-code"><span class="cs-sel">.contenedor</span> { <span
+                class="cs-prop">display</span>: <span class="cs-val">flex</span>; <span class="cs-prop">gap</span>:
+              <span class="cs-val">0px</span>; }</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="section-panel" id="section-grid">
+
+        <div class="prop-panel active" id="prop-grid-template-columns">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--grid)">grid-template-columns</div>
+            <div class="prop-subtitle">Define cuántas <strong>columnas</strong> tiene el grid y qué ancho tiene cada
+              una. <code>fr</code> = fracción del espacio disponible.</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setGTC('1fr 1fr 1fr',this)">1fr 1fr 1fr</button>
+            <button class="val-btn" onclick="setGTC('repeat(4, 1fr)',this)">repeat(4, 1fr)</button>
+            <button class="val-btn" onclick="setGTC('200px 1fr',this)">200px 1fr</button>
+            <button class="val-btn" onclick="setGTC('1fr 2fr 1fr',this)">1fr 2fr 1fr</button>
+            <button class="val-btn" onclick="setGTC('repeat(auto-fill, minmax(100px, 1fr))',this)">auto-fill</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area">
+              <div class="demo-container" id="gtc-container"
+                style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+                <div class="box b1" style="height:60px">1</div>
+                <div class="box b2" style="height:60px">2</div>
+                <div class="box b3" style="height:60px">3</div>
+                <div class="box b4" style="height:60px">4</div>
+                <div class="box b1" style="height:60px">5</div>
+                <div class="box b2" style="height:60px">6</div>
+              </div>
+              <div class="hint-box">
+                <strong>fr</strong> = fracción del espacio libre &nbsp;|&nbsp; <strong>repeat(n, val)</strong> = repite
+                n veces &nbsp;|&nbsp; <strong>auto-fill + minmax</strong> = responsive automático
+              </div>
+            </div>
+            <div class="code-strip" id="gtc-code"><span class="cs-sel">.contenedor</span> { <span
+                class="cs-prop">display</span>: <span class="cs-val">grid</span>; <span
+                class="cs-prop">grid-template-columns</span>: <span class="cs-val">1fr 1fr 1fr</span>; }</div>
+          </div>
+        </div>
+
+        <div class="prop-panel" id="prop-grid-template-rows">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--grid)">grid-template-rows</div>
+            <div class="prop-subtitle">Define la <strong>altura de cada fila</strong>. Si no se define, las filas se
+              ajustan automáticamente al contenido.</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setGTR('auto',this)">auto</button>
+            <button class="val-btn" onclick="setGTR('80px 40px 80px',this)">80px 40px 80px</button>
+            <button class="val-btn" onclick="setGTR('1fr 2fr',this)">1fr 2fr</button>
+            <button class="val-btn" onclick="setGTR('repeat(3, 60px)',this)">repeat(3, 60px)</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area">
+              <div class="demo-container" id="gtr-container"
+                style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto;gap:8px;height:220px">
+                <div class="box b1">1</div>
+                <div class="box b2">2</div>
+                <div class="box b3">3</div>
+                <div class="box b4">4</div>
+                <div class="box b1">5</div>
+                <div class="box b2">6</div>
+              </div>
+            </div>
+            <div class="code-strip" id="gtr-code"><span class="cs-sel">.contenedor</span> { <span
+                class="cs-prop">display</span>: <span class="cs-val">grid</span>; <span
+                class="cs-prop">grid-template-rows</span>: <span class="cs-val">auto</span>; }</div>
+          </div>
+        </div>
+
+        <div class="prop-panel" id="prop-gap-grid">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--grid)">gap</div>
+            <div class="prop-subtitle">Espacio entre celdas del grid. Puedes usar <code>gap: fila columna</code> para
+              controlar por separado.</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setGG('0px',this)">0px</button>
+            <button class="val-btn" onclick="setGG('8px',this)">8px</button>
+            <button class="val-btn" onclick="setGG('16px',this)">16px</button>
+            <button class="val-btn" onclick="setGG('8px 24px',this)">8px 24px</button>
+            <button class="val-btn" onclick="setGG('24px',this)">24px</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area">
+              <div class="demo-container" id="gg-container"
+                style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0px">
+                <div class="box b1" style="height:55px">1</div>
+                <div class="box b2" style="height:55px">2</div>
+                <div class="box b3" style="height:55px">3</div>
+                <div class="box b4" style="height:55px">4</div>
+                <div class="box b1" style="height:55px">5</div>
+                <div class="box b2" style="height:55px">6</div>
+              </div>
+            </div>
+            <div class="code-strip" id="gg-code"><span class="cs-sel">.contenedor</span> { <span
+                class="cs-prop">display</span>: <span class="cs-val">grid</span>; <span class="cs-prop">gap</span>:
+              <span class="cs-val">0px</span>; }</div>
+          </div>
+        </div>
+
+        <div class="prop-panel" id="prop-justify-items">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--grid)">justify-items</div>
+            <div class="prop-subtitle">Alineación <strong>horizontal</strong> del contenido dentro de cada celda del
+              grid.</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setJI('stretch',this)">stretch</button>
+            <button class="val-btn" onclick="setJI('start',this)">start</button>
+            <button class="val-btn" onclick="setJI('center',this)">center</button>
+            <button class="val-btn" onclick="setJI('end',this)">end</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area">
+              <div class="demo-container" id="ji-container"
+                style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;justify-items:stretch">
+                <div class="box b1" style="height:55px;width:auto">1</div>
+                <div class="box b2" style="height:55px;width:auto">2</div>
+                <div class="box b3" style="height:55px;width:auto">3</div>
+                <div class="box b4" style="height:55px;width:auto">4</div>
+                <div class="box b1" style="height:55px;width:auto">5</div>
+                <div class="box b2" style="height:55px;width:auto">6</div>
+              </div>
+            </div>
+            <div class="code-strip" id="ji-code"><span class="cs-sel">.contenedor</span> { <span
+                class="cs-prop">display</span>: <span class="cs-val">grid</span>; <span
+                class="cs-prop">justify-items</span>: <span class="cs-val">stretch</span>; }</div>
+          </div>
+        </div>
+
+        <div class="prop-panel" id="prop-align-items-grid">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--grid)">align-items</div>
+            <div class="prop-subtitle">Alineación <strong>vertical</strong> del contenido dentro de cada celda del grid.
+            </div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setAIG('stretch',this)">stretch</button>
+            <button class="val-btn" onclick="setAIG('start',this)">start</button>
+            <button class="val-btn" onclick="setAIG('center',this)">center</button>
+            <button class="val-btn" onclick="setAIG('end',this)">end</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area">
+              <div class="demo-container" id="aig-container"
+                style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:stretch;height:200px">
+                <div class="box b1">1</div>
+                <div class="box b2">2</div>
+                <div class="box b3">3</div>
+                <div class="box b4">4</div>
+                <div class="box b1">5</div>
+                <div class="box b2">6</div>
+              </div>
+            </div>
+            <div class="code-strip" id="aig-code"><span class="cs-sel">.contenedor</span> { <span
+                class="cs-prop">display</span>: <span class="cs-val">grid</span>; <span
+                class="cs-prop">align-items</span>: <span class="cs-val">stretch</span>; }</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="section-panel" id="section-boxmodel">
+
+        <div class="prop-panel active" id="prop-box-model-visual">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--box)">box-model</div>
+            <div class="prop-subtitle">Visualiza cómo interactúan <strong>margin</strong> (margen exterior),
+              <strong>border</strong> (borde) y <strong>padding</strong> (relleno interior) en la misma caja.</div>
+          </div>
+          <div class="value-bar"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; align-items: center; padding: 1rem 1.5rem;">
+            <div style="display: flex; flex-direction: column; gap: 0.3rem;">
+              <label
+                style="font-size: 0.72rem; font-weight: 700; color: var(--flex); font-family: var(--mono); display: flex; justify-content: space-between;">
+                <span>margin:</span>
+                <span id="val-margin-text">20px</span>
+              </label>
+              <input type="range" min="0" max="40" value="20" id="slider-margin" oninput="updateBoxModel()"
+                style="accent-color: var(--flex); cursor: pointer; height: 6px; border-radius: 3px; background: var(--surface3); border: none; outline: none;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.3rem;">
+              <label
+                style="font-size: 0.72rem; font-weight: 700; color: var(--accent); font-family: var(--mono); display: flex; justify-content: space-between;">
+                <span>border:</span>
+                <span id="val-border-text">2px</span>
+              </label>
+              <input type="range" min="0" max="15" value="2" id="slider-border" oninput="updateBoxModel()"
+                style="accent-color: var(--accent); cursor: pointer; height: 6px; border-radius: 3px; background: var(--surface3); border: none; outline: none;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.3rem;">
+              <label
+                style="font-size: 0.72rem; font-weight: 700; color: var(--grid); font-family: var(--mono); display: flex; justify-content: space-between;">
+                <span>padding:</span>
+                <span id="val-padding-text">20px</span>
+              </label>
+              <input type="range" min="0" max="40" value="20" id="slider-padding" oninput="updateBoxModel()"
+                style="accent-color: var(--grid); cursor: pointer; height: 6px; border-radius: 3px; background: var(--surface3); border: none; outline: none;">
+            </div>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area"
+              style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 240px; padding: 2rem;">
+              <!-- Contenedor Margin (naranja) -->
+              <div id="bmi-margin"
+                style="padding: 20px; background: rgba(245, 158, 11, 0.08); border: 2px dashed var(--flex); border-radius: 12px; display: inline-block; transition: padding 0.1s ease;">
+
+                <!-- El elemento real (Borde morado + Padding verde de fondo) -->
+                <div id="bmi-border-container"
+                  style="border: 2px solid var(--accent); border-radius: 8px; background: rgba(16, 185, 129, 0.08); padding: 20px; display: inline-block; transition: border-width 0.1s ease, padding 0.1s ease;">
+
+                  <!-- Contenido (azul) -->
+                  <div id="bmi-content"
+                    style="background: var(--surface3); border: 2px solid var(--text-color); border-radius: 4px; padding: 12px 20px; color: var(--text); font-family: var(--mono); font-size: 0.75rem; font-weight: 700; text-align: center;">
+                    Elemento
+                  </div>
+
+                </div>
+              </div>
+              <div class="bm-legend" style="margin-top: 1.5rem; justify-content: center;">
+                <div class="bm-leg-item">
+                  <span class="bm-leg-dot" style="background: var(--flex)"></span>
+                  <span>Margin</span>
+                </div>
+                <div class="bm-leg-item">
+                  <span class="bm-leg-dot" style="background: var(--accent)"></span>
+                  <span>Border</span>
+                </div>
+                <div class="bm-leg-item">
+                  <span class="bm-leg-dot" style="background: var(--grid)"></span>
+                  <span>Padding</span>
+                </div>
+                <div class="bm-leg-item">
+                  <span class="bm-leg-dot" style="background: var(--text-color)"></span>
+                  <span>Content</span>
+                </div>
+              </div>
+            </div>
+            <div class="code-strip" id="bmi-code"><span class="cs-sel">.elemento</span> {
+              <span class="cs-prop">margin</span>: <span class="cs-val" id="code-margin">20px</span>;
+              <span class="cs-prop">border</span>: <span class="cs-val" id="code-border">2px solid #6c63ff</span>;
+              <span class="cs-prop">padding</span>: <span class="cs-val" id="code-padding">20px</span>;
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="prop-panel" id="prop-margin">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--box)">margin</div>
+            <div class="prop-subtitle">Espacio <strong>fuera</strong> del elemento. Separa al elemento de sus vecinos.
+              El truco clásico: <code>margin: 0 auto</code> centra un bloque horizontalmente.</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setMargin('0px',this)">0</button>
+            <button class="val-btn" onclick="setMargin('16px',this)">16px todos</button>
+            <button class="val-btn" onclick="setMargin('16px 32px',this)">16px arriba/abajo 32px lados</button>
+            <button class="val-btn" onclick="setMargin('0 auto',this)">0 auto (centrar)</button>
+            <button class="val-btn" onclick="setMargin('32px 8px 4px 48px',this)">top right bottom left</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area" style="display:flex;justify-content:center;align-items:center;min-height:180px">
+              <div id="margin-wrapper"
+                style="background:rgba(245,158,11,0.08);border:2px dashed #f59e0b;border-radius:12px;display:inline-block;transition:all 0.3s;padding:0">
+                <div class="bm-content" id="margin-box" style="margin:0px;transition:all 0.3s">contenido</div>
+              </div>
+            </div>
+            <div class="code-strip" id="margin-code"><span class="cs-sel">.caja</span> { <span
+                class="cs-prop">margin</span>: <span class="cs-val">0px</span>; }</div>
+          </div>
+        </div>
+
+        <div class="prop-panel" id="prop-padding">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--box)">padding</div>
+            <div class="prop-subtitle">Espacio <strong>dentro</strong> del elemento, entre el contenido y el borde.
+              Afecta el tamaño del elemento (a menos que uses <code>box-sizing: border-box</code>).</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setPadding('0px',this)">0</button>
+            <button class="val-btn" onclick="setPadding('8px',this)">8px</button>
+            <button class="val-btn" onclick="setPadding('16px',this)">16px</button>
+            <button class="val-btn" onclick="setPadding('16px 32px',this)">16px 32px</button>
+            <button class="val-btn" onclick="setPadding('32px',this)">32px</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area" style="display:flex;justify-content:center;align-items:center;min-height:180px">
+              <div
+                style="background:rgba(16,185,129,0.08);border:2px dashed #10b981;border-radius:12px;display:inline-block">
+                <div class="bm-content" id="padding-box" style="padding:0px;transition:all 0.3s">contenido</div>
+              </div>
+            </div>
+            <div class="code-strip" id="padding-code"><span class="cs-sel">.caja</span> { <span
+                class="cs-prop">padding</span>: <span class="cs-val">0px</span>; }</div>
+          </div>
+        </div>
+
+        <div class="prop-panel" id="prop-border">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--box)">border</div>
+            <div class="prop-subtitle">El borde del elemento. Sintaxis: <code>border: grosor estilo color</code>. Los
+              estilos más comunes: <code>solid</code>, <code>dashed</code>, <code>dotted</code>.</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setBorder('none',this)">none</button>
+            <button class="val-btn" onclick="setBorder('2px solid #3b82f6',this)">2px solid</button>
+            <button class="val-btn" onclick="setBorder('3px dashed #10b981',this)">3px dashed</button>
+            <button class="val-btn" onclick="setBorder('4px dotted #f59e0b',this)">4px dotted</button>
+            <button class="val-btn" onclick="setBorder('6px double #a855f7',this)">6px double</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area" style="display:flex;justify-content:center;align-items:center;min-height:180px">
+              <div class="bm-content" id="border-box" style="border:none;padding:1.5rem 2.5rem;transition:all 0.3s">
+                contenido</div>
+            </div>
+            <div class="code-strip" id="border-code"><span class="cs-sel">.caja</span> { <span
+                class="cs-prop">border</span>: <span class="cs-val">none</span>; }</div>
+          </div>
+        </div>
+
+        <div class="prop-panel" id="prop-box-sizing">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--box)">box-sizing</div>
+            <div class="prop-subtitle">Define si el padding y border se <strong>suman</strong> al tamaño declarado o se
+              <strong>incluyen</strong> dentro. <code>border-box</code> es lo que usan casi todos los proyectos
+              modernos.</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setBS('content-box',this)">content-box (default)</button>
+            <button class="val-btn" onclick="setBS('border-box',this)">border-box (recomendado)</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area"
+              style="display:flex;gap:2rem;justify-content:center;align-items:flex-start;flex-wrap:wrap;padding-top:1rem">
+              <div style="text-align:center">
+                <div style="font-size:0.65rem;color:var(--muted);margin-bottom:0.5rem;font-family:var(--mono)">
+                  content-box</div>
+                <div id="bs-content"
+                  style="width:140px;padding:20px;border:4px solid #f43f5e;background:#1e3a5f;color:#93c5fd;font-family:var(--mono);font-size:0.7rem;font-weight:700;text-align:center;transition:all 0.3s">
+                  140px + padding + border = más grande
+                </div>
+                <div style="font-size:0.65rem;color:var(--muted);margin-top:0.4rem" id="bs-content-size">total: ~188px
+                </div>
+              </div>
+              <div style="text-align:center">
+                <div style="font-size:0.65rem;color:var(--muted);margin-bottom:0.5rem;font-family:var(--mono)">
+                  border-box</div>
+                <div id="bs-border"
+                  style="width:140px;padding:20px;border:4px solid #10b981;box-sizing:border-box;background:#1a3a2a;color:#6ee7b7;font-family:var(--mono);font-size:0.7rem;font-weight:700;text-align:center;transition:all 0.3s">
+                  140px = total. Padding incluido.
+                </div>
+                <div style="font-size:0.65rem;color:var(--muted);margin-top:0.4rem">total: exacto 140px</div>
+              </div>
+            </div>
+            <div class="code-strip"><span class="cs-sel">*</span> { <span class="cs-prop">box-sizing</span>: <span
+                class="cs-val">border-box</span>; } </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="section-panel" id="section-display">
+        <div class="prop-panel active" id="prop-display-types">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--text-color)">display</div>
+            <div class="prop-subtitle">Define el <strong>tipo de caja</strong> del elemento. Es fundamental entender la
+              diferencia para saber cómo se comportan los elementos en la página.</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setDisplay('block',this)">block</button>
+            <button class="val-btn" onclick="setDisplay('inline',this)">inline</button>
+            <button class="val-btn" onclick="setDisplay('inline-block',this)">inline-block</button>
+            <button class="val-btn" onclick="setDisplay('none',this)">none</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area">
+              <div class="demo-container" id="display-container">
+                <div class="demo-label" id="display-label">block: ocupa todo el ancho disponible, fuerza nueva línea
+                </div>
+                <div id="display-demo-area">
+                  <div class="d-block">Elemento A — block</div>
+                  <div class="d-block">Elemento B — block</div>
+                  <div class="d-block">Elemento C — block</div>
+                </div>
+              </div>
+              <div class="hint-box" id="display-hint">
+                <strong>block</strong>: div, p, h1–h6, section → ocupan todo el ancho, van uno debajo del otro.
+              </div>
+            </div>
+            <div class="code-strip" id="display-code"><span class="cs-sel">.elemento</span> { <span
+                class="cs-prop">display</span>: <span class="cs-val">block</span>; } </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-panel" id="section-textalign">
+
+        <div class="prop-panel active" id="prop-text-align">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--align)">text-align</div>
+            <div class="prop-subtitle">Alinea el <strong>texto</strong> horizontalmente dentro de su contenedor. Solo
+              funciona en elementos de bloque.</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setTA('left',this)">left</button>
+            <button class="val-btn" onclick="setTA('center',this)">center</button>
+            <button class="val-btn" onclick="setTA('right',this)">right</button>
+            <button class="val-btn" onclick="setTA('justify',this)">justify</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area">
+              <div class="demo-container" style="max-width:480px">
+                <div id="ta-demo" style="text-align:left;transition:all 0.3s">
+                  <p style="margin-bottom:0.5rem;color:var(--text);font-size:0.88rem;line-height:1.6">Este es un párrafo
+                    de ejemplo para ver cómo se alinea el texto. Puedes probar los diferentes valores.</p>
+                  <p style="color:var(--muted);font-size:0.8rem;line-height:1.6">Segundo párrafo también afectado por
+                    text-align del contenedor padre.</p>
+                </div>
+              </div>
+              <div class="hint-box">
+                💡 <strong>text-align: center</strong> solo centra el texto, no el elemento. Para centrar un elemento
+                usá <code style="color:var(--accent)">margin: 0 auto</code> (block) o <code
+                  style="color:var(--accent)">flexbox</code>.
+              </div>
+            </div>
+            <div class="code-strip" id="ta-code"><span class="cs-sel">p</span> { <span
+                class="cs-prop">text-align</span>: <span class="cs-val">left</span>; }</div>
+          </div>
+        </div>
+
+        <div class="prop-panel" id="prop-vertical-align">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--align)">vertical-align</div>
+            <div class="prop-subtitle">Alinea elementos <strong>inline</strong> verticalmente respecto a la línea de
+              texto. Funciona en <code>inline</code> e <code>inline-block</code>, NO en flex/grid.</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setVA('baseline',this)">baseline</button>
+            <button class="val-btn" onclick="setVA('top',this)">top</button>
+            <button class="val-btn" onclick="setVA('middle',this)">middle</button>
+            <button class="val-btn" onclick="setVA('bottom',this)">bottom</button>
+            <button class="val-btn" onclick="setVA('super',this)">super</button>
+            <button class="val-btn" onclick="setVA('sub',this)">sub</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area">
+              <div class="demo-container" style="max-width:480px;min-height:100px;display:flex;align-items:center">
+                <div style="font-size:1rem;color:var(--text);line-height:3">
+                  Texto normal
+                  <span id="va-box"
+                    style="display:inline-block;background:#1e1b4b;border:2px solid #a855f7;color:#d8b4fe;padding:4px 10px;border-radius:5px;font-family:var(--mono);font-size:0.75rem;font-weight:700;vertical-align:baseline;transition:all 0.3s">inline-block</span>
+                  más texto
+                </div>
+              </div>
+            </div>
+            <div class="code-strip" id="va-code"><span class="cs-sel">span</span> { <span
+                class="cs-prop">display</span>: <span class="cs-val">inline-block</span>; <span
+                class="cs-prop">vertical-align</span>: <span class="cs-val">baseline</span>; }</div>
+          </div>
+        </div>
+
+        <div class="prop-panel" id="prop-line-height">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--align)">line-height</div>
+            <div class="prop-subtitle">Controla la <strong>altura de cada línea</strong> de texto. Afecta la
+              legibilidad. El valor recomendado para párrafos es entre <code>1.5</code> y <code>1.8</code>.</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setLH('1',this)">1</button>
+            <button class="val-btn" onclick="setLH('1.2',this)">1.2</button>
+            <button class="val-btn" onclick="setLH('1.5',this)">1.5 (recomendado)</button>
+            <button class="val-btn" onclick="setLH('1.8',this)">1.8</button>
+            <button class="val-btn" onclick="setLH('2.5',this)">2.5</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area">
+              <div class="demo-container" style="max-width:480px">
+                <p id="lh-demo" style="line-height:1;color:var(--text);font-size:0.88rem;transition:all 0.3s">
+                  Este párrafo muestra cómo cambia el espaciado entre líneas según el valor de line-height. Prueba los
+                  diferentes valores para ver el efecto. Un buen line-height hace el texto mucho más fácil de leer.
+                </p>
+              </div>
+            </div>
+            <div class="code-strip" id="lh-code"><span class="cs-sel">p</span> { <span
+                class="cs-prop">line-height</span>: <span class="cs-val">1</span>; }</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="section-panel" id="section-position">
+
+        <div class="prop-panel active" id="prop-position-type">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--pos)">position</div>
+            <div class="prop-subtitle">Controla el <strong>flujo</strong> y la ubicación de un elemento. Se combina con
+              <code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code>.</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setPos('static',this)">static (default)</button>
+            <button class="val-btn" onclick="setPos('relative',this)">relative</button>
+            <button class="val-btn" onclick="setPos('absolute',this)">absolute</button>
+            <button class="val-btn" onclick="setPos('sticky',this)">sticky</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area">
+              <div class="demo-container" style="height:180px;overflow-y:auto;position:relative;padding:0;">
+                <div style="padding:1rem;">
+                  <div class="box b1" style="height:40px;margin-bottom:8px">1. Elemento normal</div>
+                  <div id="pos-target" class="box b2"
+                    style="height:40px;width:80%;margin-bottom:8px;position:static;top:20px;left:20px;transition:all 0.3s;z-index:10;">
+                    2. Elemento Objetivo (top:20px, left:20px)</div>
+                  <div class="box b3" style="height:40px;margin-bottom:8px">3. Elemento normal</div>
+                  <div class="box b4" style="height:100px;margin-bottom:8px;color:var(--muted)">Ház scroll para probar
+                    sticky...</div>
+                </div>
+              </div>
+              <div class="hint-box" id="pos-hint">
+                <strong>static</strong>: flujo normal, ignora top/left/right/bottom.
+              </div>
+            </div>
+            <div class="code-strip" id="pos-code"><span class="cs-sel">.elemento</span> { <span
+                class="cs-prop">position</span>: <span class="cs-val">static</span>; }</div>
+          </div>
+        </div>
+
+        <div class="prop-panel" id="prop-z-index">
+          <div class="prop-header">
+            <div class="prop-title" style="color:var(--pos)">z-index</div>
+            <div class="prop-subtitle">Controla el <strong>orden de apilamiento</strong> (profundidad). Solo funciona en
+              elementos posicionados (no static).</div>
+          </div>
+          <div class="value-bar">
+            <button class="val-btn active" onclick="setZ('auto',this)">auto</button>
+            <button class="val-btn" onclick="setZ('10',this)">10</button>
+            <button class="val-btn" onclick="setZ('-1',this)">-1</button>
+          </div>
+          <div class="demo-code">
+            <div class="demo-area">
+              <div class="demo-container" style="height:200px;position:relative;">
+                <div class="box b1" style="position:absolute;top:30px;left:30px;width:120px;height:80px;z-index:5;">
+                  Fondo (z-index: 5)</div>
+                <div id="z-target" class="box b2"
+                  style="position:absolute;top:60px;left:80px;width:120px;height:80px;z-index:auto;transition:all 0.3s;box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+                  Objetivo</div>
+              </div>
+              <div class="hint-box">
+                Mayor valor = más arriba. Valores negativos lo envían detrás.
+              </div>
+            </div>
+            <div class="code-strip" id="z-code"><span class="cs-sel">.elemento</span> { <span
+                class="cs-prop">z-index</span>: <span class="cs-val">auto</span>; }</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>
